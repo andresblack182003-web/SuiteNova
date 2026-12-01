@@ -1,0 +1,439 @@
+[
+{
+  "model": "auth.user",
+  "fields": {
+    "password": "pbkdf2_sha256$1500000$h5nb07kVplldpQlkfwxOIm$vhU4pfbwjNALZUynS1iH1c1NpFR15/nECBG5CDPjQzs=",
+    "last_login": "2026-11-20T13:50:41.031Z",
+    "is_superuser": true,
+    "username": "Andres",
+    "first_name": "",
+    "last_name": "",
+    "email": "andresblack182003@gmail.com",
+    "is_staff": true,
+    "is_active": true,
+    "date_joined": "2026-11-20T13:03:51.342Z",
+    "groups": [],
+    "user_permissions": []
+  }
+},
+{
+  "model": "auth.user",
+  "fields": {
+    "password": "pbkdf2_sha256$1500000$V1162RUZVvxAyeu9Hwrthc$1eNX4c/rh/LRtTR5fr8sTCABY/uIsJH3k5kgfU6Me+8=",
+    "last_login": "2026-12-01T13:28:10.424Z",
+    "is_superuser": false,
+    "username": "admin_suitenova",
+    "first_name": "",
+    "last_name": "",
+    "email": "admin@suitenova.co",
+    "is_staff": true,
+    "is_active": true,
+    "date_joined": "2026-11-20T14:43:41.662Z",
+    "groups": [],
+    "user_permissions": []
+  }
+},
+{
+  "model": "auth.user",
+  "fields": {
+    "password": "pbkdf2_sha256$1000000$SmAO8pHlVuu5hspGQimJ16$RYPXr3xxt0oVubOiMW42cRGOg9vfkWzqoET5Lsx1HVI=",
+    "last_login": "2026-12-01T13:07:12.784Z",
+    "is_superuser": false,
+    "username": "recepcion_suitenova",
+    "first_name": "",
+    "last_name": "",
+    "email": "recepcion@suitenova.co",
+    "is_staff": false,
+    "is_active": true,
+    "date_joined": "2026-11-20T14:43:43.064Z",
+    "groups": [],
+    "user_permissions": []
+  }
+},
+{
+  "model": "auth.user",
+  "fields": {
+    "password": "pbkdf2_sha256$1000000$28sASO9pvhkfc1cvbb6Zdz$5SvJaRIi1X/Xyxm154ghX2K3TImftZdQW46qx4bR7QY=",
+    "last_login": "2026-11-27T15:13:36.943Z",
+    "is_superuser": true,
+    "username": "Administrador",
+    "first_name": "",
+    "last_name": "",
+    "email": "admin@gmail.com",
+    "is_staff": true,
+    "is_active": true,
+    "date_joined": "2026-11-27T12:54:20.653Z",
+    "groups": [],
+    "user_permissions": []
+  }
+},
+{
+  "model": "gestion.rol",
+  "pk": 1,
+  "fields": {
+    "nombre": "ADMINISTRADOR",
+    "descripcion": "Acceso total al sistema"
+  }
+},
+{
+  "model": "gestion.rol",
+  "pk": 2,
+  "fields": {
+    "nombre": "RECEPCIONISTA",
+    "descripcion": "Operaci├│n diaria y reservas"
+  }
+},
+{
+  "model": "gestion.rol",
+  "pk": 3,
+  "fields": {
+    "nombre": "GERENTE",
+    "descripcion": "Supervisi├│n y reportes"
+  }
+},
+{
+  "model": "gestion.rol",
+  "pk": 4,
+  "fields": {
+    "nombre": "CLIENTE",
+    "descripcion": "Hu├®sped / viajero"
+  }
+},
+{
+  "model": "gestion.perfilusuario",
+  "pk": 1,
+  "fields": {
+    "usuario": [
+      "admin_suitenova"
+    ],
+    "rol": 1,
+    "telefono": "3000000001"
+  }
+},
+{
+  "model": "gestion.perfilusuario",
+  "pk": 2,
+  "fields": {
+    "usuario": [
+      "recepcion_suitenova"
+    ],
+    "rol": 2,
+    "telefono": "3000000002"
+  }
+},
+{
+  "model": "gestion.alojamiento",
+  "pk": 1,
+  "fields": {
+    "nombre": "Hotel SuiteNova",
+    "descripcion": "",
+    "direccion": "Calle Principal #10-20",
+    "municipio": "Riohacha",
+    "telefono": "3000000000",
+    "correo": "contacto@suitenova.com",
+    "fotografia": ""
+  }
+},
+{
+  "model": "gestion.tipohabitacion",
+  "pk": 1,
+  "fields": {
+    "nombre": "Estándar",
+    "descripcion": "Habitación estándar cómoda para 2 huéspedes",
+    "capacidad_maxima": 2,
+    "precio_noche": "150000.00"
+  }
+},
+{
+  "model": "gestion.tipohabitacion",
+  "pk": 2,
+  "fields": {
+    "nombre": "Suite",
+    "descripcion": "Suite amplia con mejores amenidades",
+    "capacidad_maxima": 4,
+    "precio_noche": "280000.00"
+  }
+},
+{
+  "model": "gestion.tipohabitacion",
+  "pk": 3,
+  "fields": {
+    "nombre": "Familiar",
+    "descripcion": "Habitación amplia ideal para familias o grupos en La Guajira.",
+    "capacidad_maxima": 4,
+    "precio_noche": "340000.00"
+  }
+},
+{
+  "model": "gestion.habitacion",
+  "pk": 1,
+  "fields": {
+    "alojamiento": 1,
+    "tipo": 1,
+    "numero": "101",
+    "piso": "1",
+    "estado": "OCUPADA"
+  }
+},
+{
+  "model": "gestion.habitacion",
+  "pk": 2,
+  "fields": {
+    "alojamiento": 1,
+    "tipo": 2,
+    "numero": "102",
+    "piso": "1",
+    "estado": "DISPONIBLE"
+  }
+},
+{
+  "model": "gestion.habitacion",
+  "pk": 3,
+  "fields": {
+    "alojamiento": 1,
+    "tipo": 1,
+    "numero": "103",
+    "piso": "1",
+    "estado": "DISPONIBLE"
+  }
+},
+{
+  "model": "gestion.habitacion",
+  "pk": 4,
+  "fields": {
+    "alojamiento": 1,
+    "tipo": 2,
+    "numero": "104",
+    "piso": "1",
+    "estado": "DISPONIBLE"
+  }
+},
+{
+  "model": "gestion.habitacion",
+  "pk": 5,
+  "fields": {
+    "alojamiento": 1,
+    "tipo": 1,
+    "numero": "105",
+    "piso": "1",
+    "estado": "DISPONIBLE"
+  }
+},
+{
+  "model": "gestion.habitacion",
+  "pk": 6,
+  "fields": {
+    "alojamiento": 1,
+    "tipo": 2,
+    "numero": "106",
+    "piso": "1",
+    "estado": "DISPONIBLE"
+  }
+},
+{
+  "model": "gestion.habitacion",
+  "pk": 7,
+  "fields": {
+    "alojamiento": 1,
+    "tipo": 1,
+    "numero": "201",
+    "piso": "2",
+    "estado": "DISPONIBLE"
+  }
+},
+{
+  "model": "gestion.habitacion",
+  "pk": 8,
+  "fields": {
+    "alojamiento": 1,
+    "tipo": 2,
+    "numero": "202",
+    "piso": "2",
+    "estado": "DISPONIBLE"
+  }
+},
+{
+  "model": "gestion.habitacion",
+  "pk": 9,
+  "fields": {
+    "alojamiento": 1,
+    "tipo": 1,
+    "numero": "203",
+    "piso": "2",
+    "estado": "DISPONIBLE"
+  }
+},
+{
+  "model": "gestion.habitacion",
+  "pk": 10,
+  "fields": {
+    "alojamiento": 1,
+    "tipo": 2,
+    "numero": "204",
+    "piso": "2",
+    "estado": "DISPONIBLE"
+  }
+},
+{
+  "model": "gestion.habitacion",
+  "pk": 11,
+  "fields": {
+    "alojamiento": 1,
+    "tipo": 1,
+    "numero": "205",
+    "piso": "2",
+    "estado": "DISPONIBLE"
+  }
+},
+{
+  "model": "gestion.habitacion",
+  "pk": 12,
+  "fields": {
+    "alojamiento": 1,
+    "tipo": 2,
+    "numero": "206",
+    "piso": "2",
+    "estado": "DISPONIBLE"
+  }
+},
+{
+  "model": "gestion.habitacion",
+  "pk": 13,
+  "fields": {
+    "alojamiento": 1,
+    "tipo": 1,
+    "numero": "301",
+    "piso": "3",
+    "estado": "DISPONIBLE"
+  }
+},
+{
+  "model": "gestion.habitacion",
+  "pk": 14,
+  "fields": {
+    "alojamiento": 1,
+    "tipo": 2,
+    "numero": "302",
+    "piso": "3",
+    "estado": "DISPONIBLE"
+  }
+},
+{
+  "model": "gestion.habitacion",
+  "pk": 15,
+  "fields": {
+    "alojamiento": 1,
+    "tipo": 1,
+    "numero": "303",
+    "piso": "3",
+    "estado": "DISPONIBLE"
+  }
+},
+{
+  "model": "gestion.habitacion",
+  "pk": 16,
+  "fields": {
+    "alojamiento": 1,
+    "tipo": 2,
+    "numero": "304",
+    "piso": "3",
+    "estado": "DISPONIBLE"
+  }
+},
+{
+  "model": "gestion.habitacion",
+  "pk": 17,
+  "fields": {
+    "alojamiento": 1,
+    "tipo": 3,
+    "numero": "305",
+    "piso": "3",
+    "estado": "OCUPADA"
+  }
+},
+{
+  "model": "gestion.huesped",
+  "pk": 3,
+  "fields": {
+    "tipo_documento": "CC",
+    "numero_documento": "1098765432",
+    "nombres": "Valentina",
+    "apellidos": "Pushaina",
+    "telefono": "3001234567",
+    "correo": "valentina.pushaina@ejemplo.co",
+    "nacionalidad": "Colombiana",
+    "informacion_contacto": ""
+  }
+},
+{
+  "model": "gestion.huesped",
+  "pk": 4,
+  "fields": {
+    "tipo_documento": "CC",
+    "numero_documento": "1567849861",
+    "nombres": "joel",
+    "apellidos": "toncel",
+    "telefono": "6191651654",
+    "correo": "joel@gmail.com",
+    "nacionalidad": "Colombiana",
+    "informacion_contacto": ""
+  }
+},
+{
+  "model": "gestion.servicio",
+  "pk": 1,
+  "fields": {
+    "alojamiento": 1,
+    "nombre": "Desayuno guajiro",
+    "descripcion": "Desayuno fresco cada mañana con opciones de cocina local y sabores de La Guajira, ideal para recargar energías antes de recorrer la ciudad, la playa o los destinos de la región.",
+    "precio": "25000.00"
+  }
+},
+{
+  "model": "gestion.reserva",
+  "pk": 4,
+  "fields": {
+    "huesped": 3,
+    "habitacion": 17,
+    "fecha_entrada": "2026-11-27",
+    "fecha_salida": "2026-11-29",
+    "cantidad_huespedes": 2,
+    "estado": "CHECK_IN",
+    "valor_total": "705000.00"
+  }
+},
+{
+  "model": "gestion.reserva",
+  "pk": 5,
+  "fields": {
+    "huesped": 4,
+    "habitacion": 1,
+    "fecha_entrada": "2026-12-01",
+    "fecha_salida": "2026-12-05",
+    "cantidad_huespedes": 2,
+    "estado": "CHECK_IN",
+    "valor_total": "600000.00"
+  }
+},
+{
+  "model": "gestion.servicioreserva",
+  "pk": 4,
+  "fields": {
+    "reserva": 4,
+    "servicio": 1,
+    "cantidad": 1,
+    "subtotal": "25000.00"
+  }
+},
+{
+  "model": "gestion.pago",
+  "pk": 3,
+  "fields": {
+    "reserva": 4,
+    "monto": "100000.00",
+    "metodo_pago": "EFECTIVO",
+    "fecha_pago": "2026-11-27T15:58:48.597Z",
+    "observacion": "Abono / pago registrado en operación"
+  }
+}
+]
