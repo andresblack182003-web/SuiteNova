@@ -521,7 +521,7 @@ def index(request):
     alojamiento = Alojamiento.objects.first()
     return render(
         request,
-        "index.html",
+        "vendor/index.html",
         {
             "habitaciones": habitaciones,
             "tipos_habitacion": tipos_habitacion,
