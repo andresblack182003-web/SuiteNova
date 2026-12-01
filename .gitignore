@@ -1,0 +1,17 @@
+# Entornos virtuales y caché de Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+venv/
+env/
+.venv/
+ENV/
+
+# Archivos de entorno y bases de datos locales
+.env
+.env.*
+db.sqlite3
+*.sqlite3
+
+# Archivos estáticos generados
