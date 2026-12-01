@@ -1,0 +1,139 @@
+:root {
+  --sn-primary: #c83e37;
+  --sn-primary-dark: #a62f29;
+  --sn-dark: #14191f;
+  --sn-light-bg: #f7f8fa;
+}
+
+body {
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  background-color: var(--sn-light-bg);
+}
+
+.topbar {
+  background-color: #0e1217;
+  color: #e9ecef;
+}
+
+.sn-navbar {
+  background-color: var(--sn-dark);
+}
+
+.sn-brand {
+  background-color: var(--sn-primary);
+  color: #fff !important;
+  line-height: 1.05;
+}
+
+.sn-brand-sub {
+  font-size: 0.65rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  font-weight: 500;
+  opacity: 0.9;
+}
+
+.sn-hero {
+  position: relative;
+  min-height: 78vh;
+  background-color: #14191f;
+  background-image: url("img/hero-hotel.jpg");
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+}
+
+.sn-hero-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(14, 18, 23, 0.55) 0%, rgba(14, 18, 23, 0.72) 100%);
+  z-index: 1;
+}
+
+.sn-badge {
+  background-color: rgba(255, 255, 255, 0.16);
+  backdrop-filter: blur(4px);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+}
+
+.sn-booking-box {
+  max-width: 1040px;
+}
+
+.sn-tab.active {
+  background-color: #ffffff;
+  color: var(--sn-dark);
+}
+
+.sn-promo-strip {
+  background-color: var(--sn-primary);
+}
+
+.btn-danger {
+  background-color: var(--sn-primary);
+  border-color: var(--sn-primary);
+}
+
+.btn-danger:hover,
+.btn-danger:focus {
+  background-color: var(--sn-primary-dark);
+  border-color: var(--sn-primary-dark);
+}
+
+.sn-card {
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.sn-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 0.75rem 1.5rem rgba(0, 0, 0, 0.1) !important;
+}
+
+.sn-card-img {
+  display: block;
+  width: 100%;
+  height: 220px;
+  background-color: #26303d;
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  border-top-left-radius: var(--bs-card-inner-border-radius);
+  border-top-right-radius: var(--bs-card-inner-border-radius);
+}
+
+.sn-img-estandar {
+  background-image: url("img/hab-estandar.jpg");
+}
+
+.sn-img-suite {
+  background-image: url("img/hab-suite.jpg");
+}
+
+.sn-img-familiar {
+  background-image: url("img/hab-familiar.jpg");
+}
+
+.sn-guajira-img {
+  display: block;
+  width: 100%;
+  height: 360px;
+  background-color: #26303d;
+  background-image: url("img/guajira-paisaje.jpg");
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+}
+
+.sn-footer {
+  background-color: var(--sn-dark);
+}
+
+aside .nav-link:hover {
+  color: #ffffff !important;
+}
+
+@media (min-width: 768px) {
+  .border-end-md {
+    border-right: 1px solid #e5e7eb !important;
+  }
+}

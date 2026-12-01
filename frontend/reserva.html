@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Reservar Estadía | SuiteNova</title>
+
+  <link rel="stylesheet" href="/vendor/bootstrap/css/bootstrap.min.css" />
+  <link rel="stylesheet" href="/vendor/bootstrap-icons/bootstrap-icons.css" />
+  <link rel="stylesheet" href="/css/styles.css" />
+</head>
+<body class="bg-light">
+
+  <nav class="navbar navbar-dark sn-navbar shadow-sm">
+    <div class="container">
+      <a class="navbar-brand sn-brand fw-bold fs-4 px-3 py-1 rounded" href="/">
+        SuiteNova
+        <span class="d-block sn-brand-sub">La Guajira · Reservas</span>
+      </a>
+      <div class="d-flex flex-wrap align-items-center gap-2">
+        <a href="{{ url_volver }}" class="btn btn-sm btn-outline-light">
+          <i class="bi bi-arrow-left me-1"></i>{{ etiqueta_volver }}
+        </a>
+        {% if request.user.is_authenticated %}
+          <a href="/logout/" class="btn btn-sm btn-warning fw-semibold">Cerrar sesión</a>
+        {% else %}
+          <a href="/login/" class="btn btn-sm btn-danger fw-semibold">Acceso</a>
+        {% endif %}
+      </div>
+    </div>
+  </nav>
+
+  <main class="container py-5">
+    <div class="text-center mb-4">
+      <span class="text-uppercase small fw-bold text-danger">Alojamiento en La Guajira</span>
+      <h1 class="fw-bold mt-1">Reserva tu estadía en SuiteNova</h1>
+      <p class="text-muted mb-0">Elige fechas, habitación y datos del huésped o consulta una reserva existente.</p>
+    </div>
+
+    <div class="row justify-content-center">
+      <div class="col-lg-9">
+
+        <!-- Consulta de reserva existente -->
+        <div class="card border-0 shadow-sm rounded-4 mb-4">
+          <div class="card-body p-4">
+            <div class="d-flex flex-wrap justify-content-between align-items-center mb-2 gap-2">
+              <div>
+                <span class="text-uppercase small fw-bold text-danger">Consulta rápida</span>
+                <h5 class="fw-bold mb-0">Consultar mi reserva</h5>
+              </div>
+              {% if consulta_realizada %}
+                <a href="/reserva/{% if desde_param %}?desde={{ desde_param }}{% endif %}" class="btn btn-sm btn-outline-secondary">Limpiar consulta</a>
+              {% endif %}
+            </div>
+
+            <form method="get" class="row g-2 align-items-end">
+              {% if desde_param %}
+                <input type="hidden" name="desde" value="{{ desde_param }}" />
+              {% endif %}
+              <div class="col-md-8">
+                <label for="consultaInput" class="form-label small fw-semibold">Número de reserva (#) o documento del huésped</label>
+                <input
+                  id="consultaInput"
+                  type="text"
+                  name="consulta"
+                  value="{{ consulta_param }}"
+                  placeholder="Ej: #3 o 1000000001"
+                  class="form-control"
+                />
+              </div>
+              <div class="col-md-4 d-grid">
+                <button type="submit" class="btn btn-dark">
+                  <i class="bi bi-search me-1"></i>Buscar reserva
+                </button>
+              </div>
+            </form>
+
+            {% if consulta_realizada %}
+              <div class="mt-3 pt-3 border-top">
+                {% for r in reservas_consultadas %}
+                  <div class="p-3 rounded-3 bg-light border mb-2 small">
+                    <div class="d-flex flex-wrap justify-content-between align-items-center mb-1 gap-2">
+                      <strong>Reserva #{{ r.pk }} — {{ r.huesped.nombres }} {{ r.huesped.apellidos }}</strong>
+                      <span class="badge bg-primary">{{ r.get_estado_display }}</span>
+                    </div>
+                    <div class="text-muted mb-1">
+                      Habitación: <strong>{% if r.habitacion %}Hab. {{ r.habitacion.numero }} ({{ r.habitacion.tipo.nombre }}){% else %}Por asignar{% endif %}</strong>
+                      · Fechas: <strong>{{ r.fecha_entrada|date:"d/m/Y" }} → {{ r.fecha_salida|date:"d/m/Y" }}</strong>
+                    </div>
+                    <div>
+                      Total: <strong>${{ r.valor_total|floatformat:0 }}</strong>
+                      · Pagado: <strong class="text-success">${{ r.valor_pagado_calc|floatformat:0 }}</strong>
+                      · Saldo pendiente: <strong class="{% if r.saldo_pendiente_calc > 0 %}text-danger{% else %}text-muted{% endif %}">${{ r.saldo_pendiente_calc|floatformat:0 }}</strong>
+                    </div>
+                  </div>
+                {% empty %}
+                  <div class="alert alert-warning mb-0 small">
+                    No se encontraron reservas asociadas a "<strong>{{ consulta_param }}</strong>".
+                  </div>
+                {% endfor %}
+              </div>
+            {% endif %}
+          </div>
+        </div>
+
+        {% if messages %}
+          {% for message in messages %}
+            <div class="alert alert-{{ message.tags|default:'info' }} alert-dismissible fade show" role="alert">
+              {{ message }}
+              <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Cerrar"></button>
+            </div>
+          {% endfor %}
+        {% endif %}
+
+        {% if reserva_creada %}
+          <div class="alert alert-success rounded-4 shadow-sm mb-4">
+            <h5 class="fw-bold mb-1">¡Solicitud de reserva #{{ reserva_creada.pk }} registrada!</h5>
+            <p class="mb-1">
+              Huésped: <strong>{{ reserva_creada.huesped.nombres }} {{ reserva_creada.huesped.apellidos }}</strong> ·
+              Habitación: <strong>{{ reserva_creada.habitacion }}</strong>
+            </p>
+            <p class="mb-0">
+              Entrada: <strong>{{ reserva_creada.fecha_entrada|date:"d/m/Y" }}</strong> ·
+              Salida: <strong>{{ reserva_creada.fecha_salida|date:"d/m/Y" }}</strong> ·
+              Total estimado: <strong>${{ reserva_creada.valor_total|floatformat:0 }}</strong>
+            </p>
+          </div>
+        {% endif %}
+
+        <!-- Formulario nueva reserva -->
+        <div class="card border-0 shadow-sm rounded-4">
+          <div class="card-body p-4 p-md-5">
+            <form method="post" id="formReserva" class="row g-3">
+              {% csrf_token %}
+              {% if desde_param %}
+                <input type="hidden" name="desde" value="{{ desde_param }}" />
+              {% endif %}
+              <input type="hidden" name="habitacion_preferida_id" id="habitacionPreferidaId" value="{{ form_data.habitacion_preferida_id }}" />
+
+              <div class="col-12">
+                <h5 class="fw-bold mb-1">1. Detalles de estadía</h5>
+              </div>
+
+              <div class="col-md-6">
+                <label for="resEntrada" class="form-label small fw-semibold">Fecha de entrada *</label>
+                <input type="date" id="resEntrada" name="fecha_entrada" value="{{ form_data.fecha_entrada }}" class="form-control" required />
+              </div>
+
+              <div class="col-md-6">
+                <label for="resSalida" class="form-label small fw-semibold">Fecha de salida *</label>
+                <input type="date" id="resSalida" name="fecha_salida" value="{{ form_data.fecha_salida }}" class="form-control" required />
+              </div>
+
+              <div class="col-md-8">
+                <label for="resTipoHab" class="form-label small fw-semibold">Tipo de habitación</label>
+                <select id="resTipoHab" name="tipo_habitacion" class="form-select">
+                  <option value="" data-precio="0" data-cap="6">Cualquier habitación disponible</option>
+                  {% for tipo in tipos_habitacion %}
+                    <option
+                      value="{{ tipo.pk }}"
+                      data-precio="{{ tipo.precio_noche }}"
+                      data-cap="{{ tipo.capacidad_maxima }}"
+                      {% if form_data.tipo_habitacion_id == tipo.pk|stringformat:"s" %}selected{% endif %}
+                    >
+                      {{ tipo.nombre }} (Máx. {{ tipo.capacidad_maxima }} huéspedes · ${{ tipo.precio_noche|floatformat:0 }}/noche)
+                    </option>
+                  {% endfor %}
+                </select>
+                {% if habitacion_preseleccionada %}
+                  <div class="form-text text-success">
+                    Habitación seleccionada previamente: <strong>{{ habitacion_preseleccionada }}</strong>
+                  </div>
+                {% endif %}
+              </div>
+
+              <div class="col-md-4">
+                <label for="resHuespedes" class="form-label small fw-semibold">Cantidad de huéspedes *</label>
+                <input type="number" id="resHuespedes" name="cantidad_huespedes" min="1" max="10" value="{{ form_data.cantidad_huespedes }}" class="form-control" required />
+              </div>
+
+              <div class="col-12 pt-2">
+                <h5 class="fw-bold mb-1">2. Datos del huésped principal</h5>
+              </div>
+
+              <div class="col-md-4">
+                <label for="resTipoDoc" class="form-label small fw-semibold">Tipo de documento</label>
+                <select id="resTipoDoc" name="tipo_documento" class="form-select">
+                  <option value="CC" {% if form_data.tipo_documento == "CC" %}selected{% endif %}>Cédula de ciudadanía (CC)</option>
+                  <option value="CE" {% if form_data.tipo_documento == "CE" %}selected{% endif %}>Cédula de extranjería (CE)</option>
+                  <option value="PAS" {% if form_data.tipo_documento == "PAS" %}selected{% endif %}>Pasaporte</option>
+                  <option value="TI" {% if form_data.tipo_documento == "TI" %}selected{% endif %}>Tarjeta de identidad</option>
+                </select>
+              </div>
+
+              <div class="col-md-8">
+                <label for="resNumDoc" class="form-label small fw-semibold">Número de documento *</label>
+                <input type="text" id="resNumDoc" name="numero_documento" value="{{ form_data.numero_documento }}" placeholder="Ej. 1065123456" class="form-control" required />
+              </div>
+
+              <div class="col-md-6">
+                <label for="resNombres" class="form-label small fw-semibold">Nombres *</label>
+                <input type="text" id="resNombres" name="nombres" value="{{ form_data.nombres }}" placeholder="Nombres del huésped" class="form-control" required />
+              </div>
+
+              <div class="col-md-6">
+                <label for="resApellidos" class="form-label small fw-semibold">Apellidos *</label>
+                <input type="text" id="resApellidos" name="apellidos" value="{{ form_data.apellidos }}" placeholder="Apellidos del huésped" class="form-control" required />
+              </div>
+
+              <div class="col-md-6">
+                <label for="resTelefono" class="form-label small fw-semibold">Teléfono / WhatsApp *</label>
+                <input type="text" id="resTelefono" name="telefono" value="{{ form_data.telefono }}" placeholder="Ej. 3001234567" class="form-control" required />
+              </div>
+
+              <div class="col-md-6">
+                <label for="resCorreo" class="form-label small fw-semibold">Correo electrónico *</label>
+                <input type="email" id="resCorreo" name="correo" value="{{ form_data.correo }}" placeholder="correo@ejemplo.com" class="form-control" required />
+              </div>
+
+              <div class="col-md-6">
+                <label for="resNacionalidad" class="form-label small fw-semibold">Nacionalidad</label>
+                <input type="text" id="resNacionalidad" name="nacionalidad" value="{{ form_data.nacionalidad }}" class="form-control" />
+              </div>
+
+              <div class="col-md-6">
+                <label for="resObs" class="form-label small fw-semibold">Observaciones o plan guía</label>
+                <input type="text" id="resObs" name="observaciones" value="{{ form_data.observaciones }}" placeholder="Hora estimada de llegada, plan guía..." class="form-control" />
+              </div>
+
+              <div class="col-12">
+                <div class="p-3 rounded-3 bg-light border d-flex flex-wrap justify-content-between align-items-center gap-2 small">
+                  <span id="resResumenTexto">Selecciona fechas de entrada y salida para estimar tu estadía.</span>
+                  <strong class="fs-6 text-danger" id="resTotalEstimado">$0</strong>
+                </div>
+              </div>
+
+              <div class="col-12 d-grid mt-2">
+                <button type="submit" class="btn btn-danger btn-lg fw-bold">
+                  Confirmar solicitud de reserva
+                </button>
+              </div>
+            </form>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </main>
+
+  <script src="/vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
+  <script>
+    (function () {
+      const inpEntrada = document.getElementById("resEntrada");
+      const inpSalida = document.getElementById("resSalida");
+      const selTipo = document.getElementById("resTipoHab");
+      const inpHuespedes = document.getElementById("resHuespedes");
+      const txtResumen = document.getElementById("resResumenTexto");
+      const txtTotal = document.getElementById("resTotalEstimado");
+
+      function actualizarResumen() {
+        const f1 = inpEntrada?.value ? new Date(inpEntrada.value + "T00:00:00") : null;
+        const f2 = inpSalida?.value ? new Date(inpSalida.value + "T00:00:00") : null;
+        const opt = selTipo?.selectedOptions?.[0];
+        const precio = parseFloat(opt?.dataset?.precio || "0") || 0;
+        const cap = parseInt(opt?.dataset?.cap || "10", 10) || 10;
+
+        if (inpHuespedes) {
+          inpHuespedes.max = String(cap);
+          if (parseInt(inpHuespedes.value || "1", 10) > cap) {
+            inpHuespedes.value = String(cap);
+          }
+        }
+
+        if (f1 && f2 && f2 > f1) {
+          const noches = Math.round((f2 - f1) / (1000 * 60 * 60 * 24));
+          const total = precio > 0 ? noches * precio : 0;
+          if (txtResumen) {
+            txtResumen.textContent = `${noches} noche${noches > 1 ? "s" : ""} · Capacidad máx. tipo: ${cap} huésped(es)`;
+          }
+          if (txtTotal) {
+            txtTotal.textContent = precio > 0 ? `$${total.toLocaleString("es-CO")}` : "Según habitación";
+          }
+        } else {
+          if (txtResumen) {
+            txtResumen.textContent = `Capacidad máx. tipo: ${cap} huésped(es) · Elige fechas válidas`;
+          }
+          if (txtTotal) {
+            txtTotal.textContent = "$0";
+          }
+        }
+      }
+
+      const planGuardado = sessionStorage.getItem("suitenova_plan_guia");
+      const inpObs = document.getElementById("resObs");
+      if (planGuardado && inpObs && !inpObs.value.trim()) {
+        inpObs.value = planGuardado;
+        sessionStorage.removeItem("suitenova_plan_guia");
+      }
+
+      if (inpEntrada) inpEntrada.addEventListener("change", actualizarResumen);
+      if (inpSalida) inpSalida.addEventListener("change", actualizarResumen);
+      if (selTipo) selTipo.addEventListener("change", actualizarResumen);
+      if (inpHuespedes) inpHuespedes.addEventListener("input", actualizarResumen);
+
+      actualizarResumen();
+    })();
+  </script>
+</body>
+</html>
