@@ -1,0 +1,104 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Acceso Personal | SuiteNova La Guajira</title>
+
+<link rel="stylesheet" href="{% static 'vendor/bootstrap/css/bootstrap.min.css' %}" />
+<link rel="stylesheet" href="{% static 'vendor/bootstrap-icons/bootstrap-icons.css' %}" />
+<link rel="stylesheet" href="{% static 'css/styles.css' %}" />
+</head>
+<body class="d-flex flex-column min-vh-100">
+
+  <!-- Barra superior -->
+  <nav class="navbar navbar-dark sn-navbar shadow-sm">
+    <div class="container">
+      <a class="navbar-brand sn-brand fw-bold fs-4 px-3 py-1 rounded" href="/">
+        SuiteNova
+        <span class="d-block sn-brand-sub">La Guajira</span>
+      </a>
+      <a href="/" class="btn btn-sm btn-outline-light">
+        <i class="bi bi-arrow-left me-1"></i>Volver al sitio
+      </a>
+    </div>
+  </nav>
+
+  <!-- Formulario de acceso del personal -->
+  <main class="flex-grow-1 d-flex align-items-center py-5">
+    <div class="container">
+      <div class="row justify-content-center">
+        <div class="col-md-6 col-lg-5">
+          <div class="card border-0 shadow-sm rounded-3">
+            <div class="card-body p-4 p-md-5">
+              <div class="text-center mb-4">
+                <span class="badge bg-danger-subtle text-danger px-3 py-2 rounded-pill mb-2">Acceso Interno</span>
+                <h3 class="fw-bold mb-1">Iniciar sesión</h3>
+                <p class="text-muted small mb-0">Ingresa con tus credenciales asignadas para acceder a tu módulo.</p>
+              </div>
+
+              {% if messages %}
+                {% for message in messages %}
+                  <div class="alert alert-{{ message.tags|default:'danger' }} py-2 small" role="alert">
+                    {{ message }}
+                  </div>
+                {% endfor %}
+              {% endif %}
+
+              <form action="{% url 'login' %}" method="post">
+                {% csrf_token %}
+
+                <div class="mb-3">
+                  <label for="correoAcceso" class="form-label small fw-bold text-muted">CORREO ELECTRÓNICO O USUARIO</label>
+                  <input
+                    type="text"
+                    id="correoAcceso"
+                    name="username"
+                    value="{{ identificador|default:'' }}"
+                    class="form-control"
+                    placeholder="usuario o correo@suitenova.co"
+                    required
+                  />
+                </div>
+
+                <div class="mb-3">
+                  <label for="claveAcceso" class="form-label small fw-bold text-muted">CONTRASEÑA</label>
+                  <input
+                    type="password"
+                    id="claveAcceso"
+                    name="password"
+                    class="form-control"
+                    placeholder="••••••••"
+                    required
+                  />
+                </div>
+
+                <div class="d-flex justify-content-between align-items-center mb-4 small">
+                  <div class="form-check">
+                    <input class="form-check-input" type="checkbox" name="recordar" id="recordarSesion" />
+                    <label class="form-check-label text-muted" for="recordarSesion">Recordarme</label>
+                  </div>
+                  <a href="/reserva/" class="text-danger text-decoration-none fw-semibold">Ir a reservas</a>
+                </div>
+
+                <button type="submit" class="btn btn-danger w-100 py-2 fw-bold text-uppercase">
+                  Ingresar
+                </button>
+              </form>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="sn-footer text-white py-3 text-center small">
+    <div class="container">
+      © 2026 SuiteNova — La Guajira, Colombia.
+    </div>
+  </footer>
+
+  <script src="/vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

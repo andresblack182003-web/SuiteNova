@@ -1,0 +1,411 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SuiteNova | Alojamiento y Turismo en La Guajira</title>
+
+<link rel="stylesheet" href="{% static 'vendor/bootstrap/css/bootstrap.min.css' %}" />
+<link rel="stylesheet" href="{% static 'vendor/bootstrap-icons/bootstrap-icons.css' %}" />
+<link rel="stylesheet" href="{% static 'css/styles.css' %}" />
+</head>
+<body>
+
+  <nav class="navbar navbar-expand-lg navbar-dark sn-navbar sticky-top shadow-sm">
+    <div class="container">
+      <a class="navbar-brand sn-brand fw-bold fs-4 px-3 py-1 rounded" href="#planes">
+        SuiteNova
+        <span class="d-block sn-brand-sub">La Guajira</span>
+      </a>
+
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menuSuiteNova"
+        aria-controls="menuSuiteNova" aria-expanded="false" aria-label="Abrir menú">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+
+      <div class="collapse navbar-collapse" id="menuSuiteNova">
+        <ul class="navbar-nav ms-auto mb-2 mb-lg-0 gap-lg-2 text-uppercase small fw-semibold">
+          <li class="nav-item"><a class="nav-link" href="#planes">Ofertas y planes</a></li>
+          <li class="nav-item"><a class="nav-link" href="#habitaciones">Habitaciones</a></li>
+          <li class="nav-item"><a class="nav-link" href="#servicios">Servicios</a></li>
+          <li class="nav-item"><a class="nav-link" href="#guajira">La Guajira</a></li>
+          <li class="nav-item"><a class="nav-link" href="#contacto">Ubicación y contacto</a></li>
+        </ul>
+
+        <div class="d-flex align-items-center gap-2 ms-lg-3 mt-2 mt-lg-0">
+          {% if request.user.is_authenticated %}
+            <a href="/login/" class="btn btn-sm btn-danger fw-semibold">Mi panel</a>
+            <a href="/logout/" class="btn btn-sm btn-outline-light fw-semibold">Salir</a>
+          {% else %}
+            <a href="/login/" class="btn btn-sm btn-danger fw-semibold">Acceso</a>
+          {% endif %}
+          <span class="badge bg-light text-dark">ES</span>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <header id="planes" class="sn-hero d-flex align-items-center text-white">
+    <div class="container py-5">
+      <div class="text-center mb-4">
+        <h1 class="display-4 fw-bold sn-hero-title text-white">Vive La Guajira con SuiteNova</h1>
+        <p class="lead sn-hero-subtitle text-white-50 mx-auto">
+          Descanso, hospitalidad y experiencias auténticas entre el mar Caribe, las dunas y la cultura de La Guajira.
+        </p>
+      </div>
+
+      <div class="sn-booking-box mx-auto shadow-lg rounded-3 overflow-hidden">
+        <div class="d-flex bg-dark text-white small fw-semibold" role="tablist">
+          <button
+            type="button"
+            id="tabAlojamiento"
+            class="sn-tab active px-4 py-2 border-0 bg-transparent text-white fw-semibold"
+          >
+            <i class="bi bi-building me-1"></i> ALOJAMIENTO
+          </button>
+          <button
+            type="button"
+            id="tabPlanesGuia"
+            class="sn-tab px-4 py-2 border-0 bg-transparent text-white-50 fw-semibold"
+          >
+            <i class="bi bi-compass me-1"></i> PLANES GUÍA
+          </button>
+        </div>
+
+        <form id="formBuscarAlojamiento" action="/reserva/" method="get" class="row g-0 align-items-center bg-white text-dark p-3 p-lg-2">
+          <div class="col-6 col-md-2 px-3 py-2 border-end-md">
+            <label for="fechaEntrada" class="form-label d-block small text-muted fw-bold mb-1">ENTRADA</label>
+            <input type="date" id="fechaEntrada" name="entrada" class="form-control form-control-sm border-0 p-0 fw-semibold" />
+          </div>
+
+          <div class="col-6 col-md-2 px-3 py-2 border-end-md">
+            <label for="fechaSalida" class="form-label d-block small text-muted fw-bold mb-1">SALIDA</label>
+            <input type="date" id="fechaSalida" name="salida" class="form-control form-control-sm border-0 p-0 fw-semibold" />
+          </div>
+
+          <div class="col-12 col-md-3 px-3 py-2 border-end-md">
+            <label for="habitacionesHuespedes" class="form-label d-block small text-muted fw-bold mb-1">HABITACIÓN Y HUÉSPEDES</label>
+            <select id="habitacionesHuespedes" class="form-select form-select-sm border-0 p-0 fw-semibold">
+              <option selected>1 Habitación · 2 Huéspedes</option>
+              <option>1 Habitación · 1 Huésped</option>
+              <option>1 Habitación · 3 Huéspedes</option>
+              <option>2 Habitaciones · 4 Huéspedes</option>
+            </select>
+          </div>
+
+          <div class="col-12 col-md-3 px-3 py-2">
+            <label for="codigoPromo" class="form-label d-block small text-muted fw-bold mb-1">CÓDIGO PROMOCIONAL</label>
+            <input type="text" id="codigoPromo" class="form-control form-control-sm border-0 p-0" placeholder="Ej. GUAJIRA2026" />
+          </div>
+
+          <div class="col-12 col-md-2 p-2">
+            <button type="submit" class="btn btn-danger w-100 py-3 fw-bold text-uppercase">
+              Reservar
+            </button>
+          </div>
+        </form>
+
+        <form id="formPlanesGuia" action="/reserva/" method="get" class="row g-0 align-items-center bg-white text-dark p-3 p-lg-2 d-none">
+          <div class="col-12 col-md-4 px-3 py-2 border-end-md">
+            <label for="planGuiaSelect" class="form-label d-block small text-muted fw-bold mb-1">PLAN O RUTA EN LA GUAJIRA</label>
+            <select id="planGuiaSelect" name="plan" class="form-select form-select-sm border-0 p-0 fw-semibold">
+              <option value="Cabo de la Vela y Pilón de Azúcar (1 día)" selected>Cabo de la Vela y Pilón de Azúcar (1 día)</option>
+              <option value="Punta Gallinas y Médanos de Taroa (2 días)">Punta Gallinas y Médanos de Taroa (2 días)</option>
+              <option value="Manaure, Camarones y Palomino (1 día)">Manaure, Camarones y Palomino (1 día)</option>
+            </select>
+          </div>
+
+          <div class="col-6 col-md-2 px-3 py-2 border-end-md">
+            <label for="fechaPlanInicio" class="form-label d-block small text-muted fw-bold mb-1">FECHA SALIDA</label>
+            <input type="date" id="fechaPlanInicio" name="entrada" class="form-control form-control-sm border-0 p-0 fw-semibold" />
+          </div>
+
+          <div class="col-6 col-md-2 px-3 py-2 border-end-md">
+            <label for="fechaPlanFin" class="form-label d-block small text-muted fw-bold mb-1">FECHA REGRESO</label>
+            <input type="date" id="fechaPlanFin" name="salida" class="form-control form-control-sm border-0 p-0 fw-semibold" />
+          </div>
+
+          <div class="col-12 col-md-2 px-3 py-2">
+            <label for="viajerosPlan" class="form-label d-block small text-muted fw-bold mb-1">VIAJEROS</label>
+            <select id="viajerosPlan" name="viajeros" class="form-select form-select-sm border-0 p-0 fw-semibold">
+              <option value="1" selected>1 Viajero</option>
+              <option value="2">2 Viajeros</option>
+              <option value="3">3 Viajeros</option>
+              <option value="4">4 Viajeros</option>
+            </select>
+          </div>
+
+          <div class="col-12 col-md-2 p-2">
+            <button type="submit" class="btn btn-danger w-100 py-3 fw-bold text-uppercase">
+              Solicitar plan
+            </button>
+          </div>
+        </form>
+
+        <div class="sn-promo-strip d-flex flex-wrap justify-content-between align-items-center gap-2 px-4 py-2 text-white small">
+          <span id="snBookingCaption">
+            <i class="bi bi-stars me-1"></i>
+            Tarifas especiales de temporada y atención personalizada para viajeros en La Guajira.
+          </span>
+          <a href="/reserva/" class="btn btn-sm btn-outline-light fw-semibold">Consultar o reservar</a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <section id="habitaciones" class="py-5 bg-light">
+    <div class="container">
+      <div class="text-center mb-5">
+        <span class="text-uppercase small fw-bold text-danger">Alojamiento</span>
+        <h2 class="fw-bold mt-1">Nuestras Habitaciones</h2>
+        <p class="text-muted">Espacios cómodos pensados para descansar tras recorrer La Guajira.</p>
+      </div>
+
+      <div class="row g-4">
+        {% if tipos_habitacion %}
+          {% for tipo in tipos_habitacion %}
+            {% with nombre_tipo=tipo.nombre|lower %}
+              <div class="col-md-6 col-lg-4">
+                <div class="card sn-card h-100 shadow-sm border-0 overflow-hidden">
+                  {% if "familiar" in nombre_tipo %}
+                    <img src="{% static 'css/img/hab-familiar.jpg' %}" alt="{{ tipo.nombre }}" class="w-100 object-fit-cover" style="height: 210px;" />
+                  {% elif "suite" in nombre_tipo %}
+                    <img src="{% static 'css/img/hab-suite.jpg' %}" alt="{{ tipo.nombre }}" class="w-100 object-fit-cover" style="height: 210px;" />
+                  {% else %}
+                    <img src="{% static 'css/img/hab-estandar.jpg' %}" alt="{{ tipo.nombre }}" class="w-100 object-fit-cover" style="height: 210px;" />
+                  {% endif %}
+                  <div class="card-body d-flex flex-column">
+                    <div class="d-flex justify-content-between align-items-center mb-2">
+                      <span class="badge bg-light text-dark border">Categoría</span>
+                      <span class="small text-muted">
+                        <i class="bi bi-people-fill me-1"></i>Hasta {{ tipo.capacidad_maxima }} huéspedes
+                      </span>
+                    </div>
+                    <h5 class="card-title fw-bold mt-1">{{ tipo.nombre }}</h5>
+                    <p class="card-text text-muted small">
+                      {{ tipo.descripcion|default:"Confort, ventilación y descanso ideal para tu estadía en La Guajira." }}
+                    </p>
+                    <div class="mt-auto pt-3 border-top d-flex justify-content-between align-items-center">
+                      <div>
+                        <span class="fw-bold fs-5 text-danger">${{ tipo.precio_noche|floatformat:0 }}</span>
+                        <small class="text-muted">/ noche</small>
+                      </div>
+                      <a href="/reserva/?tipo={{ tipo.pk }}" class="btn btn-sm btn-outline-danger fw-semibold">
+                        Seleccionar
+                      </a>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            {% endwith %}
+          {% endfor %}
+        {% else %}
+          <div class="col-md-4">
+            <div class="card sn-card h-100 shadow-sm border-0 overflow-hidden">
+              <img src="{% static 'css/img/hab-estandar.jpg' %}" alt="Habitación Estándar Caribe" class="w-100 object-fit-cover" style="height: 210px;" />
+              <div class="card-body d-flex flex-column">
+                <div class="d-flex justify-content-between align-items-center mb-2">
+                  <span class="badge bg-light text-dark border">Categoría</span>
+                  <span class="small text-muted"><i class="bi bi-people-fill me-1"></i>Hasta 2 huéspedes</span>
+                </div>
+                <h5 class="card-title fw-bold mt-1">Habitación Estándar Caribe</h5>
+                <p class="card-text text-muted small">Ideal para viajeros solos o parejas. Aire acondicionado, Wi-Fi, TV y baño privado.</p>
+                <div class="mt-auto pt-3 border-top d-flex justify-content-between align-items-center">
+                  <div>
+                    <span class="fw-bold fs-5 text-danger">$180.000</span>
+                    <small class="text-muted">/ noche</small>
+                  </div>
+                  <a href="/reserva/?tipo=estandar" class="btn btn-sm btn-outline-danger fw-semibold">Seleccionar</a>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="col-md-4">
+            <div class="card sn-card h-100 shadow-sm border-0 overflow-hidden">
+              <img src="{% static 'css/img/hab-suite.jpg' %}" alt="Suite Brisa Guajira" class="w-100 object-fit-cover" style="height: 210px;" />
+              <div class="card-body d-flex flex-column">
+                <div class="d-flex justify-content-between align-items-center mb-2">
+                  <span class="badge bg-light text-dark border">Categoría</span>
+                  <span class="small text-muted"><i class="bi bi-people-fill me-1"></i>Hasta 3 huéspedes</span>
+                </div>
+                <h5 class="card-title fw-bold mt-1">Suite Brisa Guajira</h5>
+                <p class="card-text text-muted small">Mayor amplitud, zona de descanso y vista agradable para una estadía superior.</p>
+                <div class="mt-auto pt-3 border-top d-flex justify-content-between align-items-center">
+                  <div>
+                    <span class="fw-bold fs-5 text-danger">$260.000</span>
+                    <small class="text-muted">/ noche</small>
+                  </div>
+                  <a href="/reserva/?tipo=suite" class="btn btn-sm btn-outline-danger fw-semibold">Seleccionar</a>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="col-md-4">
+            <div class="card sn-card h-100 shadow-sm border-0 overflow-hidden">
+              <img src="{% static 'css/img/hab-familiar.jpg' %}" alt="Habitación Familiar Médanos" class="w-100 object-fit-cover" style="height: 210px;" />
+              <div class="card-body d-flex flex-column">
+                <div class="d-flex justify-content-between align-items-center mb-2">
+                  <span class="badge bg-light text-dark border">Categoría</span>
+                  <span class="small text-muted"><i class="bi bi-people-fill me-1"></i>Hasta 4 huéspedes</span>
+                </div>
+                <h5 class="card-title fw-bold mt-1">Habitación Familiar Médanos</h5>
+                <p class="card-text text-muted small">Pensada para familias o grupos que visitan La Guajira con comodidad y espacio.</p>
+                <div class="mt-auto pt-3 border-top d-flex justify-content-between align-items-center">
+                  <div>
+                    <span class="fw-bold fs-5 text-danger">$340.000</span>
+                    <small class="text-muted">/ noche</small>
+                  </div>
+                  <a href="/reserva/?tipo=familiar" class="btn btn-sm btn-outline-danger fw-semibold">Seleccionar</a>
+                </div>
+              </div>
+            </div>
+          </div>
+        {% endif %}
+      </div>
+    </div>
+  </section>
+
+  <section id="servicios" class="py-5">
+    <div class="container">
+      <div class="text-center mb-5">
+        <span class="text-uppercase small fw-bold text-danger">Comodidades</span>
+        <h2 class="fw-bold mt-1">Servicios del Alojamiento</h2>
+        <p class="text-muted">Atención pensada para hacer tu viaje más práctico y agradable.</p>
+      </div>
+
+      <div class="row g-4 text-center">
+        <div class="col-6 col-md-3">
+          <div class="p-4 rounded-3 bg-light h-100 shadow-sm">
+            <i class="bi bi-wifi fs-1 text-danger"></i>
+            <h6 class="fw-bold mt-3">Wi-Fi en todo el hotel</h6>
+            <p class="text-muted small mb-0">Conexión estable para trabajo o viajes.</p>
+          </div>
+        </div>
+        <div class="col-6 col-md-3">
+          <div class="p-4 rounded-3 bg-light h-100 shadow-sm">
+            <i class="bi bi-cup-hot fs-1 text-danger"></i>
+            <h6 class="fw-bold mt-3">Desayuno y cocina local</h6>
+            <p class="text-muted small mb-0">Opciones frescas con sabor regional.</p>
+          </div>
+        </div>
+        <div class="col-6 col-md-3">
+          <div class="p-4 rounded-3 bg-light h-100 shadow-sm">
+            <i class="bi bi-compass fs-1 text-danger"></i>
+            <h6 class="fw-bold mt-3">Traslados y rutas</h6>
+            <p class="text-muted small mb-0">Orientación para recorridos en La Guajira.</p>
+          </div>
+        </div>
+        <div class="col-6 col-md-3">
+          <div class="p-4 rounded-3 bg-light h-100 shadow-sm">
+            <i class="bi bi-shield-check fs-1 text-danger"></i>
+            <h6 class="fw-bold mt-3">Recepción 24 horas</h6>
+            <p class="text-muted small mb-0">Acompañamiento y respaldo en todo momento.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="guajira" class="py-5 bg-light">
+    <div class="container">
+      <div class="row align-items-center g-4">
+        <div class="col-lg-6">
+          <span class="text-uppercase small fw-bold text-danger">Identidad Regional</span>
+          <h2 class="fw-bold mt-1 mb-3">Explora La Guajira desde SuiteNova</h2>
+          <p class="text-muted">
+            Ubicados en el corazón del Caribe colombiano, conectamos a nuestros huéspedes con la cultura wayuu,
+            las playas, el desierto y los principales atractivos turísticos de la región.
+          </p>
+          <ul class="list-unstyled mt-3">
+            <li class="mb-2"><i class="bi bi-geo-alt-fill text-danger me-2"></i><strong>Riohacha:</strong> Malecón, playas y vida urbana costera.</li>
+            <li class="mb-2"><i class="bi bi-geo-alt-fill text-danger me-2"></i><strong>Cabo de la Vela y Pilón de Azúcar:</strong> Paisajes icónicos entre mar y desierto.</li>
+            <li class="mb-2"><i class="bi bi-geo-alt-fill text-danger me-2"></i><strong>Manaure y Palomino:</strong> Salinas, artesanía y entornos naturales.</li>
+          </ul>
+        </div>
+        <div class="col-lg-6">
+          <div class="rounded-3 shadow-sm overflow-hidden border bg-dark" style="min-height: 360px;">
+            <img
+              src="{% static 'css/img/guajira-paisaje.jpg' %}"
+              alt="Paisaje de La Guajira — SuiteNova"
+              class="w-100 h-100 object-fit-cover"
+              style="min-height: 360px;"
+            />
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer id="contacto" class="sn-footer text-white pt-5 pb-4">
+    <div class="container">
+      <div class="row g-4 pb-4 border-bottom border-secondary">
+        <div class="col-md-5">
+          <h5 class="fw-bold mb-2">SuiteNova</h5>
+          <p class="text-white-50 small mb-0">
+            Sistema y portal de alojamiento turístico enfocado en la gestión integral y la experiencia de viaje en La Guajira.
+          </p>
+        </div>
+        <div class="col-md-4">
+          <h6 class="fw-bold text-uppercase small mb-2">Ubicación y contacto</h6>
+          <p class="text-white-50 small mb-1"><i class="bi bi-geo-alt me-2"></i>La Guajira, Colombia</p>
+          <p class="text-white-50 small mb-1"><i class="bi bi-telephone me-2"></i>(605) 000 0000</p>
+          <p class="text-white-50 small mb-0"><i class="bi bi-envelope me-2"></i>contacto@suitenova.co</p>
+        </div>
+        <div class="col-md-3">
+          <h6 class="fw-bold text-uppercase small mb-2">Enlaces rápidos</h6>
+          <ul class="list-unstyled small">
+            <li class="mb-1"><a href="#habitaciones" class="text-white-50 text-decoration-none">Habitaciones</a></li>
+            <li class="mb-1"><a href="#servicios" class="text-white-50 text-decoration-none">Servicios</a></li>
+            <li><a href="#guajira" class="text-white-50 text-decoration-none">La Guajira</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="pt-3 text-center text-white-50 small">
+        © 2026 SuiteNova — Gestión de Alojamientos y Turismo en La Guajira.
+      </div>
+    </div>
+  </footer>
+
+  <script src="{% static 'vendor/bootstrap/js/bootstrap.bundle.min.js' %}"></script>
+  <script>
+    (function () {
+      const tabAlojamiento = document.getElementById("tabAlojamiento");
+      const tabPlanesGuia = document.getElementById("tabPlanesGuia");
+      const formAlojamiento = document.getElementById("formBuscarAlojamiento");
+      const formPlanesGuia = document.getElementById("formPlanesGuia");
+      const caption = document.getElementById("snBookingCaption");
+
+      function activarPestana(modo) {
+        const esGuia = modo === "guia";
+        if (tabAlojamiento && tabPlanesGuia) {
+          tabAlojamiento.classList.toggle("active", !esGuia);
+          tabAlojamiento.classList.toggle("text-white-50", esGuia);
+          tabPlanesGuia.classList.toggle("active", esGuia);
+          tabPlanesGuia.classList.toggle("text-white-50", !esGuia);
+        }
+        if (formAlojamiento) formAlojamiento.classList.toggle("d-none", esGuia);
+        if (formPlanesGuia) formPlanesGuia.classList.toggle("d-none", !esGuia);
+        if (caption) {
+          caption.innerHTML = esGuia
+            ? '<i class="bi bi-compass me-1"></i> Recorridos guiados coordinados desde Riohacha hacia los principales destinos de La Guajira.'
+            : '<i class="bi bi-stars me-1"></i> Tarifas especiales de temporada y atención personalizada para viajeros en La Guajira.';
+        }
+      }
+
+      if (tabAlojamiento) tabAlojamiento.addEventListener("click", () => activarPestana("alojamiento"));
+      if (tabPlanesGuia) tabPlanesGuia.addEventListener("click", () => activarPestana("guia"));
+
+      if (formPlanesGuia) {
+        formPlanesGuia.addEventListener("submit", () => {
+          const planVal = document.getElementById("planGuiaSelect")?.value || "";
+          const viajVal = document.getElementById("viajerosPlan")?.value || "1";
+          if (planVal) {
+            sessionStorage.setItem("suitenova_plan_guia", `Plan guía solicitado: ${planVal} (${viajVal} viajero(s)).`);
+          }
+        });
+      }
+    })();
+  </script>
+</body>
+</html>
