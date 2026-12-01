@@ -1,3 +1,4 @@
+{% load static %}
 <!DOCTYPE html>
 <html lang="es">
 <head>
@@ -5,9 +6,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Panel Administrativo | SuiteNova</title>
 
-  <link rel="stylesheet" href="/vendor/bootstrap/css/bootstrap.min.css" />
-  <link rel="stylesheet" href="/vendor/bootstrap-icons/bootstrap-icons.css" />
-  <link rel="stylesheet" href="/css/styles.css" />
+  <link rel="stylesheet" href="{% static 'vendor/bootstrap/css/bootstrap.min.css' %}" />
+  <link rel="stylesheet" href="{% static 'vendor/bootstrap-icons/bootstrap-icons.css' %}" />
+  <link rel="stylesheet" href="{% static 'css/styles.css' %}" />
 </head>
 <body class="bg-light">
 
@@ -379,7 +380,7 @@
     </div>
   </main>
 
-  <script src="/vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
+  <script src="{% static 'vendor/bootstrap/js/bootstrap.bundle.min.js' %}"></script>
   <script>
     const badgeClases = {
       DISPONIBLE: "badge bg-success",
